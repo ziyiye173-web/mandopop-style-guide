@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聲線與心境｜華語女歌手風格探索圖鑑</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --card: #ffffff;
+      --primary: #3b6e5c;
+      --primary-light: #e7f0ec;
+      --accent: #d9825b;
+      --accent-light: #fbf1ec;
+      --yt-red: #c4302b;
+      --text: #26302c;
+      --muted: #66756f;
+      --border: #dfe5e1;
+      --shadow: 0 6px 20px rgba(38, 48, 44, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .count-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 搜尋與篩選列 */
+    .controls-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 760px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .search-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.93rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .clear-btn {
+      align-self: flex-end;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .clear-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 風格導讀橫幅 */
+    .style-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .style-banner h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .style-banner p {
+      font-size: 0.88rem;
+      color: #46534e;
+    }
+
+    /* 主版面 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .singer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
+    }
+
+    .singer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .singer-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .singer-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .era-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .style-tag {
+      font-size: 0.75rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .style-tag.auto-added {
+      background: var(--accent-light);
+      color: #a8522d;
+    }
+
+    .voice-trait {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .singer-desc {
+      font-size: 0.88rem;
+      color: #46534e;
+      margin-bottom: 11px;
+    }
+
+    .mood-tip {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .mood-tip strong {
+      color: var(--text);
+    }
+
+    .songs-section-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .song-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafbf9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      gap: 8px;
+    }
+    .song-item.newly-added {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .song-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .song-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .song-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .yt-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--yt-red);
+      background: #fdf2f2;
+      border: 1px solid #f5d0ce;
+      padding: 4px 8px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-btn:hover {
+      background: #fae3e2;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .fav-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .fav-btn:hover {
+      background: var(--primary-light);
+    }
+    .fav-btn.saved {
+      background: var(--primary);
+      color: #fff;
+    }
+    .del-card-btn {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .del-card-btn:hover {
+      color: #c4302b;
+      border-color: #f5d0ce;
+    }
+
+    /* 功能查核面板 */
+    .explore-card {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .explore-card.supplementary {
+      border-style: dashed;
+      border-color: #bfd0c9;
+      background: #fbfcfb;
+    }
+    .explore-card h3 {
+      font-size: 1.04rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .explore-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .auto-verify-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .auto-verify-btn:hover {
+      opacity: 0.92;
+    }
+    .auto-verify-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .verify-status {
+      font-size: 0.86rem;
+      color: #26302c;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .verify-status.error {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+      color: #7c3b1e;
+    }
+
+    .candidate-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #fafbf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .candidate-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .candidate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      flex-wrap: wrap;
+    }
+    .candidate-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.84rem;
+    }
+    .candidate-singer {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .candidate-album {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .pick-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pick-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .manual-assign-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .manual-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.84rem;
+      outline: none;
+      background: #fff;
+    }
+    .manual-input:focus {
+      border-color: var(--primary);
+    }
+    .manual-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .manual-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .explore-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .explore-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .explore-link-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* 右側收藏欄 */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 20px;
+    }
+    .side-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .side-box h3 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .side-box p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .fav-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .fav-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-yt {
+      font-size: 0.72rem;
+      color: var(--yt-red);
+      text-decoration: none;
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .remove-fav {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🎧 聲線與心境｜華語女歌手風格探索圖鑑</h1>
+        <p>收錄跨世代代表性華語女歌手；可依風格篩選、分開搜尋歌手或歌曲，並將喜歡的女歌手加入收藏名單。</p>
+      </div>
+      <span id="singerCountBadge" class="count-badge">已收錄 52 位女歌手</span>
+    </header>
+
+    <!-- 雙欄位搜尋與風格分類篩選列 -->
+    <div class="controls-wrap">
+      <div class="search-grid">
+        <div class="search-field">
+          <label class="search-label" for="singerSearchInput">🎤 搜尋華語女歌手</label>
+          <input id="singerSearchInput" class="search-input" type="text"
+            placeholder="輸入女歌手名稱（例如：袁婭維）..."
+            oninput="handleSearchChange('singer')" />
+        </div>
+        <div class="search-field">
+          <label class="search-label" for="songSearchInput">🎵 搜尋歌曲名稱</label>
+          <input id="songSearchInput" class="search-input" type="text"
+            placeholder="輸入歌曲名稱..."
+            oninput="handleSearchChange('song')" />
+        </div>
+        <button id="clearSearchBtn" class="clear-btn" type="button" onclick="clearAllSearch()" style="display:none;">清除</button>
+      </div>
+      <div id="filterBar" class="filter-bar"></div>
+    </div>
+
+    <!-- 當前風格介紹說明 -->
+    <div id="styleBanner" class="style-banner"></div>
+
+    <div class="main-grid">
+      <!-- 歌手卡片區 -->
+      <div id="singerGrid" class="singer-grid"></div>
+
+      <!-- 右側功能區：我的收藏名單 -->
+      <aside class="sidebar">
+        <div class="side-box">
+          <h3>💛 我的心水與待聽名單</h3>
+          <p>點擊卡片下方的「加入名單」，即可將喜歡的女歌手收進專屬清單（自動保存在瀏覽器中）。</p>
+          <div id="favList" class="fav-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const STYLES = [
+      {
+        id: "all",
+        label: "全部風格",
+        title: "華語女歌手代表性聲線與創作氣質總覽",
+        desc: "橫跨 1980 年代至今的華語樂壇，涵蓋溫暖敘事、舞台自我態度、獨立創作、爆發力唱腔、都會 R&B 與自動查核收錄的新女聲。"
+      },
+      {
+        id: "story",
+        label: "抒情故事感",
+        title: "抒情故事感｜把日常掙扎與成長唱成溫柔陪伴",
+        desc: "擅長用貼近生活的畫面寫出成長、遺憾與想念，聽起來像坐在身旁安靜聽你把心事講完。"
+      },
+      {
+        id: "attitude",
+        label: "唱跳與自我態度",
+        title: "唱跳與自我態度｜用舞台與作品替真實的自己發聲",
+        desc: "不只用節奏帶動氣氛，更把「不被框架定義、接納身體與情緒的真實模樣」放進流行音樂裡。"
+      },
+      {
+        id: "indie",
+        label: "獨立創作氣質",
+        title: "獨立創作氣質｜像翻開一本私密而誠實的筆記",
+        desc: "自己寫詞作曲，少了制式流行公式，多了呼吸感、生活細節與細膩的心理層次轉折。"
+      },
+      {
+        id: "power",
+        label: "爆發力唱腔",
+        title: "爆發力唱腔｜把壓抑在胸口的情緒一次唱開",
+        desc: "兼具細膩敘事與高音張力，當心裡悶著委屈、心痛或想衝破現狀時，能把情緒徹底釋放。"
+      },
+      {
+        id: "rnb",
+        label: "R&B / 都會靈魂",
+        title: "R&B / 都會靈魂｜慵懶律動與細膩轉音的夜色陪伴",
+        desc: "融合爵士、藍調與現代節奏藍調，用鬆弛卻精準的律動唱出都市人的孤獨、曖昧與自我沉澱。"
+      },
+      {
+        id: "auto",
+        label: "自動查核收錄",
+        title: "自動查核收錄｜透過音樂資料庫與維基百科驗證加入",
+        desc: "搜尋未收錄女歌手時，自動比對音樂資料庫與維基百科簡介後建卡收錄的新成員。"
+      }
+    ];
+
+    const DEFAULT_SINGERS = [
+      // 1. 抒情故事感 (15位)
+      {
+        name: "孫燕姿", era: "2000s 至今 · 華語天后代表", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：清亮率性、脆弱與堅韌並存",
+        desc: "把大人世界裡的迷惘、委屈與重新站起來的勇氣寫得很通透，沒有過度雕琢卻極具感染力。",
+        whenToListen: "感到疲憊、想家，或需要被溫柔接住的時候",
+        songs: [
+          { title: "天黑黑", note: "長大受挫後渴望回到單純的陪伴" },
+          { title: "逆光", note: "穿過低谷與陰影、走向光亮的信念" }
+        ]
+      },
+      {
+        name: "田馥甄", era: "2010s 至今 · 個人風格鮮明", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：空靈清透、帶著冷靜的哲理沉澱",
+        desc: "音色純淨卻有深沉的情緒厚度，既能唱出青春裡的酸甜遺憾，也能陪伴一個人的安靜獨處。",
+        whenToListen: "夜晚安靜沉澱、想好好整理一段思念時",
+        songs: [
+          { title: "寂寞寂寞就好", note: "與孤單和平共處的自我對話" },
+          { title: "小幸運", note: "回望青春與遇見的溫暖感謝" }
+        ]
+      },
+      {
+        name: "梁靜茹", era: "2000s 至今 · 療癒情歌代表", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：溫潤細膩、富有呼吸感與同理溫度",
+        desc: "能把暗戀的忐忑、失戀的痛與給予勇氣的力量唱得極具撫慰感，是許多人成長過程的情感陪伴。",
+        whenToListen: "需要勇氣面對關係變化、想被溫柔安慰時",
+        songs: [
+          { title: "勇氣", note: "不顧一切去愛與承擔的真摯信念" },
+          { title: "會呼吸的痛", note: "把思念與遺憾唱進日常呼吸裡" }
+        ]
+      },
+      {
+        name: "劉若英", era: "1990s 至今 · 敘事知性女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：樸實真摯、像在耳邊娓娓道來",
+        desc: "不靠華麗技巧取勝，而是用極高的情感真誠度訴說遺憾、錯過與自我和解。",
+        whenToListen: "回顧過往遺憾、與過去的自己和解時",
+        songs: [
+          { title: "後來", note: "學會如何去愛之後的釋懷與感嘆" },
+          { title: "成全", note: "在關係裡選擇放手與成全自己的體面" }
+        ]
+      },
+      {
+        name: "楊丞琳", era: "2000s 至今 · 細膩都會抒情", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：情感層次細膩、從青澀走向成熟內斂",
+        desc: "作品橫跨青春記憶與成熟女子的內心剖白，能把對時間、親情與愛情的眷戀唱得絲絲入扣。",
+        whenToListen: "夜深人靜想念某段時光或重要的人時",
+        songs: [
+          { title: "年輪說", note: "細數成長軌跡與感情印記的深刻獨白" },
+          { title: "雨愛", note: "思念伴隨雨聲蔓延的細膩抒情" }
+        ]
+      },
+      {
+        name: "郁可唯", era: "2010s 至今 · 影視敘事女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：清澈細膩、情感鋪陳綿密動人",
+        desc: "擅長用克制卻飽滿的語氣唱出時間流逝與深情守候，極具畫面帶入感。",
+        whenToListen: "想沉浸在故事氛圍、靜靜感受情感流動時",
+        songs: [
+          { title: "路過人間", note: "以豁達視角看待人生聚散與無常" },
+          { title: "時間煮雨", note: "對青春與友誼流逝的溫柔追憶" }
+        ]
+      },
+      {
+        name: "郭靜", era: "2000s 至今 · 純愛清新女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：清甜乾淨、帶著陪伴感的純粹音色",
+        desc: "以溫暖清亮的中高音詮釋陪伴、守候與細水長流的感情，帶來無壓力的溫柔感。",
+        whenToListen: "想聽輕鬆溫暖、沒有負擔的陪伴情歌時",
+        songs: [
+          { title: "下一個天亮", note: "安靜守候與彼此照亮的溫柔承諾" },
+          { title: "心牆", note: "慢慢卸下心防、接受善意的細膩過程" }
+        ]
+      },
+      {
+        name: "曾沛慈", era: "2010s 至今 · 溫暖敘事女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：誠懇厚實、感情真摯毫不掩飾",
+        desc: "擅長把暗戀、遺憾與想念唱得貼近日常，像是身邊最真誠的朋友替你說出心底話。",
+        whenToListen: "覺得委屈、渴望被真誠理解的時候",
+        songs: [
+          { title: "不過失去了一點點", note: "在失落中努力安慰自己的微酸勇氣" },
+          { title: "一個人想著一個人", note: "安靜思念卻不打擾對方的深情" }
+        ]
+      },
+      {
+        name: "許茹芸", era: "1990s 至今 · 芸式氣音美學", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：柔美空靈、細膩氣聲交織深情",
+        desc: "以獨樹一幟的「芸式唱腔」把愛情裡的纏綿、敏感與脆弱表現得如夢似幻。",
+        whenToListen: "雨天或深夜、想靜靜釋放柔軟情緒時",
+        songs: [
+          { title: "淚海", note: "情緒潰堤時溫柔而深沉的抒發" },
+          { title: "如果雲知道", note: "把無法說出口的想念託付給天空" }
+        ]
+      },
+      {
+        name: "辛曉琪", era: "1990s 至今 · 療傷系情歌經典", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：深情醇厚、充滿人生閱歷的敘事感",
+        desc: "能把感情裡的痛徹心扉與大徹大悟唱得極具共鳴，陪伴無數人走過情感低潮。",
+        whenToListen: "經歷感情轉折、需要徹底哭完再重新出發時",
+        songs: [
+          { title: "領悟", note: "從痛楚中看清關係並找回自我的深刻作品" },
+          { title: "味道", note: "對往日記憶氣息的細膩眷戀" }
+        ]
+      },
+      {
+        name: "萬芳", era: "1990s 至今 · 劇場感人文敘事女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：情感飽滿真摯、兼具戲劇與生活溫度",
+        desc: "不刻意修飾技巧，而是用靈魂深處的共情力唱出人與人之間的牽掛與生命重量。",
+        whenToListen: "想深刻感受人際連結與生命故事時",
+        songs: [
+          { title: "新不了情", note: "刻骨銘心卻只能珍藏的深情" },
+          { title: "愛禁不起考驗", note: "面對關係脆弱面的誠實凝視" }
+        ]
+      },
+      {
+        name: "周蕙", era: "1990s 至今 · 清澈甜美敘事女聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：晶瑩清亮、轉音細膩柔美",
+        desc: "音色純淨如水，擅長用溫柔而不張揚的方式唱出對愛情的憧憬與珍惜。",
+        whenToListen: "心情浮躁、需要純淨歌聲平撫思緒時",
+        songs: [
+          { title: "約定", note: "對未來與彼此陪伴的溫柔期許" },
+          { title: "好想好好愛你", note: "全心投入卻帶著微酸的真摯情感" }
+        ]
+      },
+      {
+        name: "范瑋琪", era: "2000s 至今 · 民謠風溫暖敘事", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：中低音溫暖誠懇、充滿日常友情與陪伴感",
+        desc: "作品常聚焦在友情、成長與生活中的小確幸，聽起來親切自然。",
+        whenToListen: "想念老朋友、回顧青春陪伴時光時",
+        songs: [
+          { title: "一個像夏天一個像秋天", note: "性格互補卻彼此珍視的深厚友誼" },
+          { title: "最初的夢想", note: "提醒自己別忘記出發時初心的鼓勵" }
+        ]
+      },
+      {
+        name: "洪佩瑜", era: "2010s 至今 · 細膩靈魂敘事新聲", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：舞者般的肢體呼吸感、細膩深情",
+        desc: "歌聲像在安靜空間裡緩緩流動的微光，能把不張揚的思念與自我探問唱得令人屏息。",
+        whenToListen: "深夜安靜獨處、想聽見內心細微聲音時",
+        songs: [
+          { title: "踮起腳尖愛", note: "小心翼翼靠近與渴望被看見的心情" },
+          { title: "明室", note: "在光影交錯中整理內心房間的靜謐之作" }
+        ]
+      },
+      {
+        name: "單依純", era: "2020s 新生代 · 細膩敘事與技巧兼備", styleId: "story", styleLabel: "抒情故事感",
+        voiceTrait: "聲線特質：氣聲與真假音轉換極為細膩、故事感強",
+        desc: "新生代具代表性的情感型女聲，能用極細微的語氣變化把現代抒情歌唱出立體層次。",
+        whenToListen: "想沉浸在細膩編曲與深情敘事氛圍時",
+        songs: [
+          { title: "永不失聯的愛", note: "跨越距離仍緊緊相連的溫柔執著" },
+          { title: "想你時風起", note: "把思念化作微風吹拂的清透抒情" }
+        ]
+      },
+
+      // 2. 唱跳與自我態度 (9位)
+      {
+        name: "蔡依林", era: "2000s 至今 · 華語流行天后", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：俐落自信、舞台張力與敘事深度兼具",
+        desc: "從早期流行舞曲一路走到概念專輯，敢於碰觸社會眼光與自我接納議題，把外界標籤轉化為自信力量。",
+        whenToListen: "想找回自我價值、不被他人眼光綁架時",
+        songs: [
+          { title: "玫瑰少年", note: "接納與眾不同、為自己發聲的勇氣" },
+          { title: "怪美的", note: "擁抱不完美、與過去自責和解" }
+        ]
+      },
+      {
+        name: "王菲", era: "1990s 至今 · 華語樂壇傳奇", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：空靈慵懶、前衛獨立且不迎合世俗",
+        desc: "融合另類流行、英倫搖滾與迷幻電子，唱腔隨性通透，展現高度自我主體性與超然氣質。",
+        whenToListen: "想抽離塵囂、保持清醒與自我邊界時",
+        songs: [
+          { title: "紅豆", note: "淡然卻深沉的愛戀與聚散感悟" },
+          { title: "旋木", note: "華麗與孤獨交織的溫柔寓言" }
+        ]
+      },
+      {
+        name: "莫文蔚", era: "1990s 至今 · 魅惑與率性並存", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：性感慵懶、戲劇張力與都會灑脫",
+        desc: "在前衛實驗與深情抒情之間遊刃有餘，能把感情裡的清醒、灑脫與痛感詮釋得極具個人印記。",
+        whenToListen: "想在感情或生活裡保持灑脫與自我主見時",
+        songs: [
+          { title: "慢慢喜歡你", note: "細水長流、不急不躁的成熟心動" },
+          { title: "他不愛我", note: "看清現實後安靜轉身的清醒" }
+        ]
+      },
+      {
+        name: "蕭亞軒", era: "2000s 都會舞曲與中板節奏代表", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：磁性中低音、摩登俐落的節奏感",
+        desc: "以中低音域與都會時尚舞曲樹立鮮明風格，既有動感自信的姿態，也能唱出灑脫的都會戀愛觀。",
+        whenToListen: "需要提振精神、切換成自信果斷狀態時",
+        songs: [
+          { title: "愛的主打歌", note: "充滿節奏感與正向能量的經典舞曲" },
+          { title: "最熟悉的陌生人", note: "面對關係疏遠時的從容與感嘆" }
+        ]
+      },
+      {
+        name: "林憶蓮", era: "1980s 至今 · 都會靈魂與藝術高度", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：細膩氣音與極致張力並存、實驗精神強",
+        desc: "橫跨都會抒情、電子搖滾與靈魂樂，用極具藝術性的聲音探索女性自我覺醒與情感深度。",
+        whenToListen: "想感受成熟女性的從容力量與深度音樂美學時",
+        songs: [
+          { title: "至少還有你", note: "在變動世界裡珍惜彼此存在的深情" },
+          { title: "蓋亞", note: "充滿大地生命力與前衛藝術感的突破之作" }
+        ]
+      },
+      {
+        name: "鄭秀文", era: "1990s 至今 · 港樂電音唱跳天后", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：爽朗俐落、電子舞曲與深情粵語歌皆具辨識度",
+        desc: "以強烈個人時尚態度與動感電子舞曲席捲樂壇，展現不服輸的生命韌性。",
+        whenToListen: "運動健身或需要一口氣甩開低氣壓時",
+        songs: [
+          { title: "眉飛色舞", note: "節奏強烈、瞬間點燃自信與活力的舞曲" },
+          { title: "值得", note: "認定自己選擇就不後悔的堅定態度" }
+        ]
+      },
+      {
+        name: "容祖兒", era: "2000s 至今 · 香港樂壇全能天后", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：穩定飽滿、兼具舞台唱跳爆發與深情細膩",
+        desc: "舞台掌控力極強，無論是熱力快歌或勵志抒情都能傳遞積極向上的能量。",
+        whenToListen: "需要正向鼓勵、為自己加油打氣的時候",
+        songs: [
+          { title: "揮著翅膀的女孩", note: "相信自己終能勇敢飛翔的溫暖勵志曲" },
+          { title: "就讓這大雨全都落下", note: "痛快釋放情感、不再勉強自己的灑脫" }
+        ]
+      },
+      {
+        name: "王心凌", era: "2000s 至今 · 甜美唱跳與抒情代表", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：明亮輕快、兼顧元氣舞曲與溫柔情歌",
+        desc: "把青春活力與甜美堅韌融入唱跳作品中，用輕快旋律為聽眾帶來單純直接的快樂。",
+        whenToListen: "心情悶悶的、需要一點陽光與輕快節奏時",
+        songs: [
+          { title: "愛你", note: "充滿青春朝氣與明快節奏的經典代表作" },
+          { title: "當你", note: "默默關心與陪伴的甜美抒情" }
+        ]
+      },
+      {
+        name: "李玟", era: "1990s–2020s · 華語 R&B 唱跳先驅", styleId: "attitude", styleLabel: "唱跳與自我態度",
+        voiceTrait: "聲線特質：陽光熱情、美式轉音與極具感染力的舞台魅力",
+        desc: "將美式 R&B 與流行舞曲帶入華語主流樂壇，歌聲總是充滿太陽般的熱力與自信。",
+        whenToListen: "需要陽光正能量、想跟著節奏擺動身體時",
+        songs: [
+          { title: "Di Da Di", note: "輕快動感、令人忍不住跟著微笑的經典舞曲" },
+          { title: "月光愛人", note: "深情悠遠、展現細膩唱功的電影主題曲" }
+        ]
+      },
+
+      // 3. 獨立創作氣質 (11位)
+      {
+        name: "陳綺貞", era: "1990s 至今 · 華語獨立民謠代表", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：清澈文藝、帶著哲思與生活觀察",
+        desc: "以一把木吉他開啟華語獨立女聲風潮，詞曲充滿詩意與日常細節，像一封寫給世界的安靜長信。",
+        whenToListen: "一個人散步、閱讀或需要靜心思考時",
+        songs: [
+          { title: "旅行的意義", note: "在離開與尋找之間探索愛與自我" },
+          { title: "魚", note: "渴望自由呼吸與靈魂舒展的詩意之作" }
+        ]
+      },
+      {
+        name: "安溥（張懸）", era: "2000s 至今 · 詩意搖滾與人文創作", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：沉穩溫厚、字句充滿人文關懷與哲思",
+        desc: "詞作富有文學性與時代觀察，不給廉價安慰，而是陪你誠實凝視生命的重量與自由。",
+        whenToListen: "思考人生方向、需要深刻共鳴與力量時",
+        songs: [
+          { title: "寶貝", note: "最純粹溫柔的安撫與陪伴" },
+          { title: "玫瑰色的你", note: "獻給每個在現實中溫柔堅持的人" }
+        ]
+      },
+      {
+        name: "白安", era: "2010s 至今 · 獨立創作女聲", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：獨特氣音咬字、純粹安靜的詞曲敘事",
+        desc: "以真摯細膩的創作見長，像在耳邊輕聲說故事，能把日常裡微小卻真實的情感波動寫進旋律。",
+        whenToListen: "深夜獨處、想讓緊繃神經慢下來的時候",
+        songs: [
+          { title: "是什麼讓我遇見這樣的你", note: "純粹而真誠的相遇與感謝" },
+          { title: "麥田捕手", note: "守護內心單純角落的溫柔獨白" }
+        ]
+      },
+      {
+        name: "魏如萱", era: "2000s 至今 · 另類流行唱作人", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：多變戲劇張力、在碎念與深情間自由切換",
+        desc: "融合另類流行與劇場感聲線，既能古靈精怪地唱生活瑣事，也能在轉瞬間唱出直擊心底的脆弱與溫柔。",
+        whenToListen: "情緒複雜說不清楚、想被幽默又溫柔理解時",
+        songs: [
+          { title: "你啊你啊", note: "把日常牽掛唱成親切的碎念" },
+          { title: "香格里拉", note: "在迷惘中尋找心靈棲息之處" }
+        ]
+      },
+      {
+        name: "戴佩妮", era: "2000s 至今 · 金曲全創作才女", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：真摯有呼吸感、詞曲全創作的細膩洞察",
+        desc: "擅長剖析感情裡的微妙拉扯與自我對話，旋律線條流暢自然，每首歌都像一篇誠實的生活筆記。",
+        whenToListen: "想靜靜回味感情細節或進行內在對話時",
+        songs: [
+          { title: "你要的愛", note: "看清關係本質的溫柔與清醒" },
+          { title: "怎樣", note: "直白誠實面對心中遺憾與想念" }
+        ]
+      },
+      {
+        name: "鄭宜農", era: "2010s 至今 · 雙語獨立創作女聲", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：清亮堅定、兼具台語與華語的細膩敘事",
+        desc: "融合民謠、電子與搖滾元素，作品常探討自我認同、人際連結與溫柔而堅定的生命姿態。",
+        whenToListen: "想在安靜中重新凝聚內在力量時",
+        songs: [
+          { title: "千千萬萬", note: "在茫茫人海中彼此照亮的溫柔信念" },
+          { title: "光", note: "在黑暗裡尋找微光與前行的勇氣" }
+        ]
+      },
+      {
+        name: "陳粒", era: "2010s 至今 · 獨立民謠與江湖氣質唱作人", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：瀟灑清冽、歌詞極具畫面與想像力",
+        desc: "將民謠與流行結合，詞風灑脫不羈又藏著細膩深情，旋律極具辨識度與個人色彩。",
+        whenToListen: "想逃離日常繁瑣、感受自由瀟灑氛圍時",
+        songs: [
+          { title: "奇妙能力歌", note: "看過世界萬物卻依然最在意你的深情" },
+          { title: "小半", note: "把暗戀裡的不安與期待寫得細膩入微" }
+        ]
+      },
+      {
+        name: "范曉萱", era: "1990s 至今 · 從偶像蛻變的前衛唱作人", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：古靈精怪與爵士搖滾並存、真實做自己",
+        desc: "從早期國民小魔女大膽轉型獨立音樂創作，融合爵士、龐克與電子，唱出最真實的自我掙扎與自由。",
+        whenToListen: "不想再討好別人、只想做回真實自己的時候",
+        songs: [
+          { title: "我要我們在一起", note: "帶著爵士慵懶與深刻情感的經典創作" },
+          { title: "氧氣", note: "在愛裡感到窒息卻依然渴望呼吸的真實剖白" }
+        ]
+      },
+      {
+        name: "岑寧兒", era: "2010s 至今 · 療癒系獨立唱作女聲", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：清澈通透如微風、和聲與轉音極具治癒力",
+        desc: "嗓音宛如清晨陽光灑落，擅長用最溫柔不費力的方式唱出人與人之間真摯的陪伴與祝福。",
+        whenToListen: "情緒緊繃、需要像深呼吸一樣被安撫時",
+        songs: [
+          { title: "追光者", note: "安靜跟隨並仰望美好事物的純粹深情" },
+          { title: "風的形狀", note: "在變動與迷惘中感受自由流動的溫柔" }
+        ]
+      },
+      {
+        name: "房東的貓", era: "2010s 至今 · 民謠雙人女聲組合", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：乾淨清甜、木吉他伴奏下的青春敘事",
+        desc: "主唱王心怡與吉他手吳佩嶺組成的民謠組合，用最樸實清新的旋律記錄青春、畢業與日常微光。",
+        whenToListen: "午後陽光灑進房間、想回味青春純粹感時",
+        songs: [
+          { title: "雲煙成雨", note: "把未能說出口的想念化作溫柔祝福" },
+          { title: "美好事物", note: "紀念生命裡遇見的溫暖風景" }
+        ]
+      },
+      {
+        name: "盧凱彤", era: "2000s–2010s · 香港獨立搖滾吉他唱作人", styleId: "indie", styleLabel: "獨立創作氣質",
+        voiceTrait: "聲線特質：率真細膩、木吉他與電吉他交織的內在張力",
+        desc: "以精湛吉他技巧與真誠詞曲著稱，作品直面情緒低谷與自我探索，展現脆弱卻勇敢的靈魂力量。",
+        whenToListen: "在黑夜裡尋找理解與誠實共鳴的時候",
+        songs: [
+          { title: "還不夠遠", note: "帶著吉他走向遠方、尋找出口的堅定" },
+          { title: "天色很暗", note: "誠實面對內心陰影並等待微光的勇氣" }
+        ]
+      },
+
+      // 4. 爆發力唱腔 (11位)
+      {
+        name: "張惠妹", era: "1990s 至今 · 華語樂壇靈魂歌后", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：極致情感張力、狂放與深情皆能直擊人心",
+        desc: "無論是熱力四射的搖滾舞曲，還是撕心裂肺的「妹式情歌」，都能把最原始真實的情緒推向極致。",
+        whenToListen: "想痛快哭一場或徹底釋放壓抑情緒時",
+        songs: [
+          { title: "聽海", note: "把心碎與釋懷寄託給海浪的經典之作" },
+          { title: "連名帶姓", note: "克制隱忍到最終潰堤的深情告白" }
+        ]
+      },
+      {
+        name: "G.E.M. 鄧紫棋", era: "2010s 至今 · 創作與鐵肺兼具", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：低音細膩訴說、高音極具穿透與爆發力",
+        desc: "兼顧詞曲創作與強大唱功，擅長把心碎、清醒與不服輸的情感層層堆疊，副歌往往帶來強烈的宣洩感。",
+        whenToListen: "胸口悶著委屈或心痛、想一口氣釋放情緒時",
+        songs: [
+          { title: "泡沫", note: "看清脆弱承諾後的清醒與情緒爆發" },
+          { title: "光年之外", note: "跨越距離與阻礙的堅定深情" }
+        ]
+      },
+      {
+        name: "徐佳瑩", era: "2010s 至今 · 細膩敘事與高音張力", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：溫潤細膩起手、副歌情感推力飽滿",
+        desc: "既有創作人的敏感細膩，又擁有極具感染力的現場高音張力，能把隱忍的思念唱得蕩氣迴腸。",
+        whenToListen: "想念一個人、需要情緒被好好撐開的時候",
+        songs: [
+          { title: "身騎白馬", note: "融合傳統戲曲與現代深情的壯闊告白" },
+          { title: "尋人啟事", note: "在人群中安靜尋找靈魂共鳴的渴望" }
+        ]
+      },
+      {
+        name: "李佳薇", era: "2010s 至今 · 極致高音代表", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：極致高音穿透力、直面痛苦與掙扎",
+        desc: "以驚人的高音穿透力聞名，能把感情裡最令人喘不過氣的煎熬與執著唱得淋漓盡致。",
+        whenToListen: "壓力很大、想透過高張力歌聲宣洩重壓時",
+        songs: [
+          { title: "煎熬", note: "痛到極致仍拼命撐住的情緒張力" },
+          { title: "像天堂的懸崖", note: "明知危險卻深陷其中的矛盾掙扎" }
+        ]
+      },
+      {
+        name: "A-Lin", era: "2000s 至今 · 天生歌姬", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：醇厚飽滿、從低吟到高音一氣呵成",
+        desc: "嗓音溫暖厚實又充滿爆發力，擅長把都會情感裡的寂寞、遺憾與灑脫唱出深沉共鳴。",
+        whenToListen: "感到孤單或想透過渾厚歌聲獲得力量時",
+        songs: [
+          { title: "有一種悲傷", note: "無私守護卻只能藏在心底的深沉愛意" },
+          { title: "失戀無罪", note: "把失戀轉化為自我肯定與灑脫宣言" }
+        ]
+      },
+      {
+        name: "張韶涵", era: "2000s 至今 · 清亮高亢穿透力女聲", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：清亮高亢、極具故事張力與勵志能量",
+        desc: "嬌小身軀蘊含驚人高音爆發力，歌曲常帶有夢幻感與不向命運低頭的堅韌生命力。",
+        whenToListen: "遇到挫折、需要被高亢歌聲重新點燃勇氣時",
+        songs: [
+          { title: "隱形的翅膀", note: "在黑暗中依然相信希望與力量的經典" },
+          { title: "遺失的美好", note: "回望過去仍相信幸福會再出現的溫柔" }
+        ]
+      },
+      {
+        name: "彭佳慧", era: "1990s 至今 · 鐵肺深情歌后", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：情感濃度極高、高音厚實且富有感染力",
+        desc: "擅長詮釋成熟愛情裡的濃烈情感與心碎釋懷，現場演唱極具震撼力。",
+        whenToListen: "想聽成熟飽滿、直擊靈魂的深情演繹時",
+        songs: [
+          { title: "大齡女子", note: "唱出成熟女性在愛裡的勇敢與自我肯定" },
+          { title: "舊夢", note: "跨越歲月的深情與無奈感嘆" }
+        ]
+      },
+      {
+        name: "丁噹", era: "2000s 至今 · 戲劇主題曲爆發女聲", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：音域寬廣、副歌情感爆發力十足",
+        desc: "以高亢深情的戲劇主題曲陪伴無數觀眾，能把愛情裡的執著、委屈與思念唱得淋漓盡致。",
+        whenToListen: "想跟著副歌大聲唱出心底情感的時候",
+        songs: [
+          { title: "我愛他", note: "在愛與痛之間掙扎的深刻情感宣洩" },
+          { title: "手掌心", note: "細膩古風與深情張力交織的代表作" }
+        ]
+      },
+      {
+        name: "張靚穎", era: "2000s 至今 · 海豚音與全能唱將", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：音域極廣、兼具細膩抒情與震撼高音",
+        desc: "擁有極高技巧與情感控制力，從大氣影視主題曲到現代流行都能游刃有餘。",
+        whenToListen: "想感受宏大編曲與極致嗓音張力時",
+        songs: [
+          { title: "畫心", note: "空靈詭譎又深情入骨的電影主題曲" },
+          { title: "終於等到你", note: "歷經等待後迎來幸福的溫暖告白" }
+        ]
+      },
+      {
+        name: "戴愛玲", era: "2000s 至今 · 鐵肺公主", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：高音渾厚具穿透力、直率豪邁又深情",
+        desc: "嗓音天生充滿爆發能量，能把失去後的痛與重新站起來的豪邁唱得痛快淋漓。",
+        whenToListen: "心情悶到極點、需要高能量釋放時",
+        songs: [
+          { title: "對的人", note: "歷經傷痛後仍相信會遇見對的人的勇氣" },
+          { title: "空港", note: "在離別時刻把不捨唱到極致的深情之作" }
+        ]
+      },
+      {
+        name: "黃霄雲", era: "2020s 新生代 · 學院派高音爆發力女聲", styleId: "power", styleLabel: "爆發力唱腔",
+        voiceTrait: "聲線特質：高音清亮具金屬穿透感、戲劇張力強",
+        desc: "新生代實力派高音代表，擅長以層層遞進的唱功將宏大情感推向高潮。",
+        whenToListen: "想聽極具穿透力與現代編曲張力的歌聲時",
+        songs: [
+          { title: "星辰大海", note: "奔赴夢想與遠方的壯闊情感宣言" },
+          { title: "左手指月", note: "橫跨極高音域的技巧與意境演繹" }
+        ]
+      },
+
+      // 5. R&B / 都會靈魂 (6位)
+      {
+        name: "蔡健雅", era: "2000s 至今 · 都會療癒唱作代表", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：慵懶磁性、融合都會民謠與靈魂樂律動",
+        desc: "擅長用輕鬆卻直指核心的語氣書寫現代人的愛情與自我成長，帶來溫暖又清醒的陪伴。",
+        whenToListen: "週末午後放空、想與自己好好相處時",
+        songs: [
+          { title: "達爾文", note: "在關係歷練中學會適應與成熟的思考" },
+          { title: "Beautiful Love", note: "感謝生命中遇見美好愛意的溫暖作品" }
+        ]
+      },
+      {
+        name: "艾怡良", era: "2010s 至今 · 金曲靈魂樂唱作天后", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：沙啞磁性、濃郁靈魂樂張力與文學感詞作",
+        desc: "融合 Soul、Blues 與現代流行，聲線帶著故事刻痕，能把都市夜色裡的寂寞與渴望唱得深刻動人。",
+        whenToListen: "深夜微醺或獨處、想深刻感受靈魂共鳴時",
+        songs: [
+          { title: "Forever Young", note: "在時間流逝中對青春與熱愛的深情追問" },
+          { title: "我不知道愛是什麼", note: "直白誠實剖析愛與佔有欲的靈魂之作" }
+        ]
+      },
+      {
+        name: "9m88", era: "2010s 至今 · 爵士與現代 R&B 女聲", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：復古爵士即興感、鬆弛自由的靈魂律動",
+        desc: "融合 Jazz、R&B 與 Neo-Soul，唱腔隨性靈動，擅長捕捉都市青年的自我探索與生活幽默。",
+        whenToListen: "想放鬆心情、轉換成輕鬆自在步調時",
+        songs: [
+          { title: "九頭身日奈", note: "充滿復古律動與幽默觀察的都會小品" },
+          { title: "Aim High", note: "鼓勵自己大膽追夢的輕快節奏" }
+        ]
+      },
+      {
+        name: "孫盛希", era: "2010s 至今 · 現代 R&B 創作女聲", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：細膩轉音、摩登節奏與情緒張力兼備",
+        desc: "擅長將現代 R&B 節奏與細膩華語抒情結合，作品既有夜色般的神秘質感，也能唱出深沉的情感拉扯。",
+        whenToListen: "夜晚獨處、想沉浸在現代感節奏氛圍時",
+        songs: [
+          { title: "眼淚記得你", note: "記憶與情感在旋律中緩緩湧現的深情之作" },
+          { title: "Someday or One Day", note: "跨越時空思念的溫柔律動" }
+        ]
+      },
+      {
+        name: "壞特 ?te", era: "2020s 新生代 · 慵懶 Chill 靈魂女聲", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：低沉慵懶、Lo-fi 與爵士藍調交織的鬆弛感",
+        desc: "以神秘造型與極具鬆弛感的嗓音走紅，音樂像深夜一杯溫熱飲品，讓人自然卸下防備。",
+        whenToListen: "下班下課後想徹底放空、舒緩焦慮時",
+        songs: [
+          { title: "Cazzo", note: "帶著慵懶節奏釋放生活煩悶的個性作品" },
+          { title: "睡不著", note: "陪伴失眠夜晚的溫柔藍調律動" }
+        ]
+      },
+      {
+        name: "吳卓源 Julia", era: "2010s 至今 · 都會節奏藍調女聲", styleId: "rnb", styleLabel: "R&B / 都會靈魂",
+        voiceTrait: "聲線特質：滑順流暢、現代美式 R&B 律動感十足",
+        desc: "以鮮明的現代節奏藍調與復古都市氛圍見長，唱腔俐落自在。",
+        whenToListen: "夜晚散步、開車兜風或想切換成都會鬆弛節奏時",
+        songs: [
+          { title: "台北夜空下", note: "捕捉都市夜晚浪漫與孤獨交織的氛圍" },
+          { title: "買榜", note: "充滿幽默感與輕快律動的流行合作曲" }
+        ]
+      }
+    ];
+
+    const SIMP_TO_TRAD_MAP = {
+      "陈": "陳", "张": "張", "刘": "劉", "杨": "楊", "黄": "黃", "周": "周",
+      "吴": "吳", "徐": "徐", "孙": "孫", "胡": "胡", "朱": "朱", "高": "高",
+      "林": "林", "何": "何", "郭": "郭", "马": "馬", "罗": "羅", "梁": "梁",
+      "宋": "宋", "郑": "鄭", "谢": "謝", "韩": "韓", "唐": "唐", "冯": "馮",
+      "于": "於", "董": "董", "萧": "蕭", "程": "程", "曹": "曹", "袁": "袁",
+      "邓": "鄧", "许": "許", "傅": "傅", "沈": "沈", "曾": "曾", "彭": "彭",
+      "吕": "呂", "苏": "蘇", "卢": "盧", "蒋": "蔣", "蔡": "蔡", "贾": "賈",
+      "丁": "丁", "魏": "魏", "薛": "薛", "叶": "葉", "阎": "閻", "余": "餘",
+      "潘": "潘", "杜": "杜", "戴": "戴", "夏": "夏", "钟": "鍾", "汪": "汪",
+      "田": "田", "任": "任", "姜": "姜", "范": "范", "方": "方", "石": "石",
+      "姚": "姚", "谭": "譚", "廖": "廖", "邹": "鄒", "熊": "熊", "金": "金",
+      "陆": "陸", "郝": "郝", "孔": "孔", "白": "白", "崔": "崔", "康": "康",
+      "毛": "毛", "邱": "邱", "秦": "秦", "江": "江", "史": "史", "顾": "顧",
+      "侯": "侯", "邵": "邵", "孟": "孟", "龙": "龍", "万": "萬", "段": "段",
+      "雷": "雷", "钱": "錢", "汤": "湯", "尹": "尹", "黎": "黎", "易": "易",
+      "常": "常", "武": "武", "乔": "喬", "贺": "賀", "赖": "賴", "龚": "龔",
+      "文": "文", "庞": "龐", "樊": "樊", "兰": "蘭", "殷": "殷", "施": "施",
+      "陶": "陶", "洪": "洪", "翟": "翟", "安": "安", "颜": "顏", "倪": "倪",
+      "严": "嚴", "牛": "牛", "温": "溫", "芦": "蘆", "季": "季", "俞": "俞",
+      "章": "章", "鲁": "魯", "葛": "葛", "伍": "伍", "韦": "韋", "申": "申",
+      "尤": "尤", "毕": "畢", "聂": "聶", "丛": "叢", "焦": "焦", "向": "向",
+      "柳": "柳", "邢": "邢", "路": "路", "岳": "岳", "齐": "齊", "沿": "沿",
+      "梅": "梅", "莫": "莫", "庄": "莊", "辛": "辛", "管": "管", "祝": "祝",
+      "左": "左", "涂": "涂", "谷": "谷", "祁": "祁", "时": "時", "舒": "舒",
+      "耿": "耿", "牟": "牟", "卜": "卜", "詹": "詹", "关": "關",
+      "苗": "苗", "凌": "凌", "费": "費", "纪": "紀", "靳": "靳", "盛": "盛",
+      "童": "童", "欧": "歐", "甄": "甄", "项": "項", "曲": "曲", "成": "成",
+      "游": "遊", "阳": "陽", "裴": "裴", "席": "席", "卫": "衛", "查": "查",
+      "屈": "屈", "鲍": "鮑", "位": "位", "覃": "覃", "霍": "霍", "翁": "翁",
+      "隋": "隋", "植": "植", "甘": "甘", "景": "景", "薄": "薄", "单": "單",
+      "包": "包", "司": "司", "柏": "柏", "宁": "寧", "柯": "柯", "阮": "阮",
+      "桂": "桂", "闵": "閔", "解": "解", "强": "強", "柴": "柴",
+      "华": "華", "车": "車", "冉": "冉", "房": "房", "边": "邊", "净": "淨",
+      "燕": "燕", "静": "靜", "茹": "茹", "英": "英", "琳": "琳", "唯": "唯",
+      "慈": "慈", "芸": "芸", "琪": "琪", "蕙": "蕙", "瑜": "瑜", "純": "純",
+      "依": "依", "菲": "菲", "蔚": "蔚", "轩": "軒", "莲": "蓮",
+      "儿": "兒", "祖": "祖", "心": "心", "玟": "玟", "贞": "貞",
+      "悬": "懸", "溥": "溥", "萱": "萱", "妮": "妮", "农": "農", "粒": "粒",
+      "晓": "曉", "猫": "貓", "东": "東", "彤": "彤", "妹": "妹", "惠": "惠",
+      "紫": "紫", "棋": "棋", "莹": "瑩", "佳": "佳", "薇": "薇", "涵": "涵",
+      "韶": "韶", "慧": "慧", "当": "當", "靓": "靚", "颖": "穎", "爱": "愛",
+      "玲": "玲", "霄": "霄", "云": "雲", "健": "健", "雅": "雅", "怡": "怡",
+      "良": "良", "希": "希", "坏": "壞", "特": "特", "源": "源", "卓": "卓",
+      "笔": "筆", "畅": "暢", "薰": "薰", "泯": "泯", "果": "果",
+      "野": "野", "梦": "夢", "恋": "戀", "风": "風", "雨": "雨",
+      "光": "光", "声": "聲", "歌": "歌", "乐": "樂", "专辑": "專輯",
+      "崖": "崖", "秦": "秦", "娅": "婭", "国": "國"
+    };
+
+    function normalizeZh(str) {
+      return String(str || "")
+        .split("")
+        .map(ch => SIMP_TO_TRAD_MAP[ch] || ch)
+        .join("")
+        .replace(/（.*?）|\(.*?\)/g, "")
+        .trim();
+    }
+
+    function hasChineseChar(str) {
+      return /[\u4e00-\u9fff]/.test(String(str || ""));
+    }
+
+    function isLikelyMandopopTrack(item) {
+      const artist = normalizeZh(item.artistName || "");
+      const track = normalizeZh(item.trackName || "");
+      const lowerTrack = track.toLowerCase();
+
+      if (lowerTrack.includes("伴奏") || lowerTrack.includes("instrumental") || lowerTrack.includes("karaoke")) {
+        return false;
+      }
+      if (!hasChineseChar(artist) && !hasChineseChar(track)) {
+        return false;
+      }
+      if (!hasChineseChar(track) && /^[a-z0-9\s\-'’.,!?&()]+$/i.test(track)) {
+        return false;
+      }
+      return true;
+    }
+
+    const AUTO_SINGERS_KEY = "mandopop_auto_verified_singers_v8";
+    const EXTRA_SONGS_KEY = "mandopop_extra_songs_map_v8";
+    const FAV_STORAGE_KEY = "mandopop_female_singers_fav_v2";
+
+    let singers = [];
+    let currentStyle = "all";
+    let singerQuery = "";
+    let songQuery = "";
+    let activeSearchMode = "singer";
+    let favorites = [];
+    let lastCandidatePool = [];
+
+    function init() {
+      loadData();
+      renderFilters();
+      renderBanner();
+      renderSingers();
+      renderFavorites();
+    }
+
+    function loadData() {
+      let autoList = [];
+      let extraSongsMap = {};
+      try {
+        const autoRaw = localStorage.getItem(AUTO_SINGERS_KEY);
+        autoList = autoRaw ? JSON.parse(autoRaw) : [];
+      } catch (e) { autoList = []; }
+
+      try {
+        const extraRaw = localStorage.getItem(EXTRA_SONGS_KEY);
+        extraSongsMap = extraRaw ? JSON.parse(extraRaw) : {};
+      } catch (e) { extraSongsMap = {}; }
+
+      const baseCloned = DEFAULT_SINGERS.map(s => {
+        const extra = extraSongsMap[s.name] || [];
+        return {
+          ...s,
+          songs: [...s.songs, ...extra]
+        };
+      });
+
+      singers = [...autoList, ...baseCloned];
+
+      try {
+        const favRaw = localStorage.getItem(FAV_STORAGE_KEY);
+        favorites = favRaw ? JSON.parse(favRaw) : [];
+      } catch (e) { favorites = []; }
+
+      updateCountBadge();
+    }
+
+    function updateCountBadge() {
+      document.getElementById("singerCountBadge").textContent = `已收錄 ${singers.length} 位女歌手`;
+    }
+
+    function saveAllStorage() {
+      const autoOnly = singers.filter(s => s.isAutoAdded);
+      localStorage.setItem(AUTO_SINGERS_KEY, JSON.stringify(autoOnly));
+
+      const extraMap = {};
+      singers.filter(s => !s.isAutoAdded).forEach(s => {
+        const defaultDef = DEFAULT_SINGERS.find(d => d.name === s.name);
+        const defaultTitles = new Set((defaultDef?.songs || []).map(x => x.title));
+        const addedSongs = s.songs.filter(song => !defaultTitles.has(song.title));
+        if (addedSongs.length > 0) {
+          extraMap[s.name] = addedSongs;
+        }
+      });
+      localStorage.setItem(EXTRA_SONGS_KEY, JSON.stringify(extraMap));
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favorites));
+    }
+
+    function selectStyle(styleId) {
+      currentStyle = styleId;
+      renderFilters();
+      renderBanner();
+      renderSingers();
+    }
+
+    function handleSearchChange(mode) {
+      activeSearchMode = mode;
+      singerQuery = document.getElementById("singerSearchInput").value.trim();
+      songQuery = document.getElementById("songSearchInput").value.trim();
+      lastCandidatePool = [];
+
+      const hasAny = Boolean(singerQuery || songQuery);
+      document.getElementById("clearSearchBtn").style.display = hasAny ? "inline-block" : "none";
+      renderSingers();
+    }
+
+    function clearAllSearch() {
+      document.getElementById("singerSearchInput").value = "";
+      document.getElementById("songSearchInput").value = "";
+      singerQuery = "";
+      songQuery = "";
+      lastCandidatePool = [];
+      document.getElementById("clearSearchBtn").style.display = "none";
+      renderSingers();
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = STYLES.map(s => `
+        <button type="button"
+          class="filter-btn ${currentStyle === s.id ? "active" : ""}"
+          onclick="selectStyle('${s.id}')">
+          ${s.label}
+        </button>
+      `).join("");
+    }
+
+    function renderBanner() {
+      const styleObj = STYLES.find(s => s.id === currentStyle) || STYLES[0];
+      const banner = document.getElementById("styleBanner");
+      banner.innerHTML = `
+        <h2>${styleObj.title}</h2>
+        <p>${styleObj.desc}</p>
+      `;
+    }
+
+    function findExistingSingerInList(rawArtistName) {
+      const normArtist = normalizeZh(rawArtistName).toLowerCase();
+      if (!normArtist) return null;
+
+      return singers.find(s => {
+        const normS = normalizeZh(s.name).toLowerCase();
+        const parts = s.name.split(/[（）()]/).map(p => normalizeZh(p).toLowerCase()).filter(Boolean);
+        return normS === normArtist ||
+               parts.includes(normArtist) ||
+               (normArtist.length >= 2 && (normS.includes(normArtist) || normArtist.includes(normS)));
+      });
+    }
+
+    function buildSingerExploreBoxHtml(rawSinger, hasPartialMatches) {
+      const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(rawSinger + " 華語女歌手")}`;
+      const wikiSearch = `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(rawSinger)}`;
+      const heading = hasPartialMatches
+        ? `🎤 找不到你要的「${escapeHtml(rawSinger)}」女歌手卡片嗎？`
+        : `🎤 圖鑑目前尚未收錄女歌手「${escapeHtml(rawSinger)}」`;
+      const desc = `這裡是<strong>歌手搜尋功能</strong>：會直接查核「${escapeHtml(rawSinger)}」是否為華語女歌手，抓出她的簡介與代表曲目後建立一張新的歌手卡片。`;
+
+      return `
+        <div class="explore-card ${hasPartialMatches ? "supplementary" : ""}">
+          <h3>${heading}</h3>
+          <p>${desc}</p>
+          <button id="autoVerifyBtn" type="button" class="auto-verify-btn" onclick="verifyAndAddSingerByName()">
+            ✨ 核對「${escapeHtml(rawSinger)}」並建立女歌手卡片
+          </button>
+          <div id="verifyStatus" class="verify-status"></div>
+          <div id="candidateList" class="candidate-list"></div>
+          <div class="explore-links">
+            <a class="explore-link-btn" href="${ytSearch}" target="_blank" rel="noopener noreferrer">▶ 去 YouTube 試聽確認</a>
+            <a class="explore-link-btn" href="${wikiSearch}" target="_blank" rel="noopener noreferrer">📖 查維基百科原文</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSongExploreBoxHtml(rawSong, hasPartialMatches) {
+      const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(rawSong + " 華語女歌手")}`;
+      const wikiSearch = `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(rawSong)}`;
+      const heading = hasPartialMatches
+        ? `🎵 沒找到你要的歌曲〈${escapeHtml(rawSong)}〉或其他女歌手版本嗎？`
+        : `🎵 圖鑑目前尚未收錄歌曲〈${escapeHtml(rawSong)}〉`;
+      const desc = `這裡是<strong>歌曲搜尋功能</strong>：可查出〈${escapeHtml(rawSong)}〉的華語候選女歌手並補進她的「部分作品」，或在下方直接指定歸屬的華語女歌手。`;
+
+      return `
+        <div class="explore-card ${hasPartialMatches ? "supplementary" : ""}">
+          <h3>${heading}</h3>
+          <p>${desc}</p>
+          <button id="autoVerifyBtn" type="button" class="auto-verify-btn" onclick="verifyAndAddBySong()">
+            ✨ 查核〈${escapeHtml(rawSong)}〉華語女歌手候選
+          </button>
+          <div id="verifyStatus" class="verify-status"></div>
+          <div id="candidateList" class="candidate-list"></div>
+
+          <div class="manual-assign-row">
+            <input id="manualSingerInput" class="manual-input" type="text"
+              placeholder="指定這首歌屬於哪位華語女歌手（例如：彭佳慧、陳粒）..." />
+            <button type="button" class="manual-btn" onclick="manualAssignSong()">
+              📌 將〈${escapeHtml(rawSong)}〉歸入此女歌手
+            </button>
+          </div>
+
+          <div class="explore-links">
+            <a class="explore-link-btn" href="${ytSearch}" target="_blank" rel="noopener noreferrer">▶ 去 YouTube 試聽確認</a>
+            <a class="explore-link-btn" href="${wikiSearch}" target="_blank" rel="noopener noreferrer">📖 查維基百科原文</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingers() {
+      const grid = document.getElementById("singerGrid");
+      const sNorm = normalizeZh(singerQuery).toLowerCase();
+      const mNorm = normalizeZh(songQuery).toLowerCase();
+
+      const filtered = singers.filter(s => {
+        const matchStyle = currentStyle === "all" || s.styleId === currentStyle;
+        if (!matchStyle) return false;
+
+        if (sNorm) {
+          const nameRaw = s.name.toLowerCase();
+          const nameNorm = normalizeZh(s.name).toLowerCase();
+          const matchSinger = nameRaw.includes(singerQuery.toLowerCase()) || nameNorm.includes(sNorm);
+          if (!matchSinger) return false;
+        }
+
+        if (mNorm) {
+          const songTitles = s.songs.map(item => item.title).join(" ");
+          const songRaw = songTitles.toLowerCase();
+          const songNorm = normalizeZh(songTitles).toLowerCase();
+          const matchSong = songRaw.includes(songQuery.toLowerCase()) || songNorm.includes(mNorm);
+          if (!matchSong) return false;
+        }
+
+        return true;
+      });
+
+      const hasExactSinger = sNorm && singers.some(s => normalizeZh(s.name).toLowerCase() === sNorm);
+      const hasExactSong = mNorm && singers.some(s =>
+        s.songs.some(song => normalizeZh(song.title).toLowerCase() === mNorm)
+      );
+
+      let modeForPanel = null;
+      let queryForPanel = "";
+      if (singerQuery && !hasExactSinger && (activeSearchMode === "singer" || !songQuery)) {
+        modeForPanel = "singer";
+        queryForPanel = singerQuery;
+      } else if (songQuery && !hasExactSong) {
+        modeForPanel = "song";
+        queryForPanel = songQuery;
+      } else if (singerQuery && !hasExactSinger) {
+        modeForPanel = "singer";
+        queryForPanel = singerQuery;
+      }
+
+      if (filtered.length === 0) {
+        if (modeForPanel === "singer") {
+          grid.innerHTML = buildSingerExploreBoxHtml(queryForPanel, false);
+        } else if (modeForPanel === "song") {
+          grid.innerHTML = buildSongExploreBoxHtml(queryForPanel, false);
+        } else {
+          grid.innerHTML = `<div class="explore-card"><h3>目前沒有符合條件的收錄結果</h3><p>可嘗試調整風格篩選或清除搜尋條件。</p></div>`;
+        }
+        return;
+      }
+
+      const cardsHtml = filtered.map(singer => {
+        const isSaved = favorites.includes(singer.name);
+        const songsHtml = singer.songs.map(song => {
+          const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(singer.name + " " + song.title)}`;
+          return `
+            <div class="song-item ${song.isExtraAdded ? "newly-added" : ""}">
+              <div class="song-info">
+                <span class="song-name">〈${escapeHtml(song.title)}〉</span>
+                <span class="song-note">${escapeHtml(song.note)}</span>
+              </div>
+              <a class="yt-btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="singer-card">
+            <div>
+              <div class="card-header">
+                <div>
+                  <h3 class="singer-name">${escapeHtml(singer.name)}</h3>
+                  <div class="era-label">${escapeHtml(singer.era || "華語女歌手")}</div>
+                </div>
+                <span class="style-tag ${singer.isAutoAdded ? "auto-added" : ""}">${escapeHtml(singer.styleLabel)}</span>
+              </div>
+              <div class="voice-trait">${escapeHtml(singer.voiceTrait)}</div>
+              <p class="singer-desc">${escapeHtml(singer.desc)}</p>
+              <div class="mood-tip">💡 <strong>適合聆聽時機：</strong>${escapeHtml(singer.whenToListen)}</div>
+              <div class="songs-section-title">部分作品：</div>
+              <div class="song-list">${songsHtml}</div>
+            </div>
+            <div class="card-actions">
+              <button type="button"
+                class="fav-btn ${isSaved ? "saved" : ""}"
+                onclick="toggleFavorite('${escapeHtml(singer.name)}')">
+                ${isSaved ? "★ 已加入名單" : "☆ 加入名單"}
+              </button>
+              ${singer.isAutoAdded ? `<button type="button" class="del-card-btn" title="移除這張自動新增的卡片" onclick="removeAutoSinger('${escapeHtml(singer.name)}')">刪除</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      let panelHtml = "";
+      if (modeForPanel === "singer") {
+        panelHtml = buildSingerExploreBoxHtml(queryForPanel, true);
+      } else if (modeForPanel === "song") {
+        panelHtml = buildSongExploreBoxHtml(queryForPanel, true);
+      }
+
+      grid.innerHTML = cardsHtml + panelHtml;
+    }
+
+    function fetchJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const callbackName = "jsonp_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("查詢逾時"));
+        }, 9000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = function(data) {
+          cleanup();
+          resolve(data);
+        };
+
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${callbackName}`;
+        script.onerror = function() {
+          cleanup();
+          reject(new Error("無法載入外部資料"));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function fetchJsonWithCorsOrJsonp(url) {
+      const hasQuery = url.includes("?");
+      const corsUrl = `${url}${hasQuery ? "&" : "?"}origin=*`;
+      try {
+        const res = await fetch(corsUrl, { method: "GET" });
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (e) {}
+      return await fetchJsonp(url);
+    }
+
+    async function searchItunesMultiRegion(term) {
+      const regions = ["TW", "HK", "CN"];
+      let combined = [];
+      for (const region of regions) {
+        try {
+          const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=${region}&media=music&entity=song&limit=25`;
+          const data = await fetchJsonWithCorsOrJsonp(url);
+          const list = (data.results || []).filter(item => item.artistName && item.trackName);
+          if (list.length > 0) {
+            combined = combined.concat(list);
+          }
+        } catch (e) {}
+      }
+      return combined;
+    }
+
+    function classifyWikiGender(extract) {
+      const text = normalizeZh(String(extract || ""));
+      const hasFemale = /女歌手|女唱作人|女音樂人|女子組合|女子團體|女性歌手|華語流行音樂女歌手|台灣女歌手|香港女歌手|中國女歌手|女主唱/.test(text);
+      const hasMale = /男歌手|男演員|男子組合|男子團體|男性歌手|台灣男歌手|香港男歌手|中國男歌手|男主唱/.test(text);
+
+      if (hasMale && !hasFemale) return "male";
+      if (hasFemale && !hasMale) return "female";
+      if (hasFemale && hasMale) {
+        const fIdx = text.search(/女歌手|女唱作人|女音樂人|女子組合|女性歌手|女主唱/);
+        const mIdx = text.search(/男歌手|男演員|男子組合|男子團體|男性歌手|男主唱/);
+        return fIdx !== -1 && (mIdx === -1 || fIdx < mIdx) ? "female" : "male";
+      }
+      return "unknown";
+    }
+
+    async function fetchWikiPageExtractByTitle(titleQuery) {
+      const wikiUrl = `https://zh.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=true&explaintext=true&redirects=1&titles=${encodeURIComponent(titleQuery)}&format=json`;
+      const wikiData = await fetchJsonWithCorsOrJsonp(wikiUrl);
+      const pages = wikiData.query?.pages || {};
+      const pageId = Object.keys(pages)[0];
+      if (pageId && pageId !== "-1" && pages[pageId].extract) {
+        return {
+          title: normalizeZh(pages[pageId].title || titleQuery),
+          extract: normalizeZh(pages[pageId].extract).replace(/\s+/g, " ").trim()
+        };
+      }
+      return null;
+    }
+
+    async function searchWikiTitles(query) {
+      try {
+        const searchUrl = `https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=3&format=json`;
+        const data = await fetchJsonWithCorsOrJsonp(searchUrl);
+        const items = data.query?.search || [];
+        return items.map(it => it.title).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function checkWikiGender(artistName) {
+      let wikiExtract = "";
+      let genderStatus = "unknown";
+      let wikiTitle = artistName;
+      let foundAnyExtract = false;
+
+      const normInput = normalizeZh(artistName);
+      const directCandidates = [
+        normInput,
+        artistName,
+        `${normInput} (歌手)`,
+        `${normInput} (女歌手)`
+      ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+      for (const titleQuery of directCandidates) {
+        try {
+          const page = await fetchWikiPageExtractByTitle(titleQuery);
+          if (page && page.extract) {
+            foundAnyExtract = true;
+            wikiTitle = page.title;
+            wikiExtract = page.extract;
+            genderStatus = classifyWikiGender(wikiExtract);
+            if (genderStatus !== "unknown") break;
+          }
+        } catch (e) {}
+      }
+
+      if (genderStatus === "unknown") {
+        const searchedTitles = await searchWikiTitles(`${normInput} 歌手`);
+        for (const sTitle of searchedTitles) {
+          try {
+            const page = await fetchWikiPageExtractByTitle(sTitle);
+            if (page && page.extract) {
+              foundAnyExtract = true;
+              wikiTitle = page.title;
+              wikiExtract = page.extract;
+              genderStatus = classifyWikiGender(wikiExtract);
+              if (genderStatus !== "unknown") break;
+            }
+          } catch (e) {}
+        }
+      }
+
+      return {
+        wikiExtract,
+        foundAnyExtract,
+        isFemaleVerified: genderStatus === "female",
+        isMaleOrBoyGroup: genderStatus === "male",
+        genderStatus,
+        wikiTitle
+      };
+    }
+
+    async function verifyAndAddSingerByName() {
+      const targetName = singerQuery.trim();
+      if (!targetName) return;
+
+      const btn = document.getElementById("autoVerifyBtn");
+      const statusBox = document.getElementById("verifyStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在核對女歌手資料...";
+      statusBox.className = "verify-status";
+      statusBox.style.display = "block";
+      statusBox.textContent = `正在查核「${targetName}」是否為華語女歌手並抓取代表曲目...`;
+
+      try {
+        const cleanName = normalizeZh(targetName);
+        const existing = findExistingSingerInList(cleanName);
+        if (existing) {
+          statusBox.textContent = `✅ 「${existing.name}」已經收錄在圖鑑中囉！`;
+          btn.disabled = false;
+          btn.textContent = "✨ 核對並建立女歌手卡片";
+          return;
+        }
+
+        const wikiInfo = await checkWikiGender(cleanName);
+        if (wikiInfo.isMaleOrBoyGroup) {
+          statusBox.className = "verify-status error";
+          statusBox.textContent = `⚠️ 「${wikiInfo.wikiTitle}」在維基百科登錄為男歌手／男子團體，為維持華語女歌手圖鑑正確性，未加入。`;
+          btn.disabled = false;
+          btn.textContent = "✨ 重新核對女歌手";
+          return;
+        }
+
+        if (!wikiInfo.isFemaleVerified) {
+          statusBox.className = "verify-status error";
+          if (!wikiInfo.foundAnyExtract) {
+            statusBox.textContent = `⚠️ 這次未能從維基百科取得「${cleanName}」的簡介內容（可能是連線限制或條目名稱差異），未自動建卡；可點下方「查維基百科原文」確認後再試一次。`;
+          } else {
+            statusBox.textContent = `⚠️ 已抓到維基百科條目「${wikiInfo.wikiTitle}」，但簡介中未明確出現「女歌手」等標記，為避免混入非女性歌手，未自動建卡。`;
+          }
+          btn.disabled = false;
+          btn.textContent = "✨ 重新核對女歌手";
+          return;
+        }
+
+        const results = await searchItunesMultiRegion(cleanName);
+        const mandopopPool = results.filter(isLikelyMandopopTrack);
+        const artistTracks = [];
+        const seenTitles = new Set();
+
+        for (const r of mandopopPool) {
+          const rArtistNorm = normalizeZh(r.artistName).toLowerCase();
+          const cNameNorm = cleanName.toLowerCase();
+          if (!rArtistNorm.includes(cNameNorm) && !cNameNorm.includes(rArtistNorm)) continue;
+          const t = normalizeZh(r.trackName);
+          if (t && !seenTitles.has(t)) {
+            seenTitles.add(t);
+            artistTracks.push({
+              title: t,
+              note: r.collectionName ? `收錄於專輯《${normalizeZh(r.collectionName)}》` : "華語曲庫收錄曲目",
+              isExtraAdded: true
+            });
+          }
+          if (artistTracks.length >= 3) break;
+        }
+
+        const fullDesc = wikiInfo.wikiExtract
+          ? (wikiInfo.wikiExtract.length > 95 ? wikiInfo.wikiExtract.slice(0, 95) + "..." : wikiInfo.wikiExtract)
+          : `經維基百科核對收錄的華語女歌手。`;
+
+        const newCard = {
+          name: cleanName,
+          era: "維基百科核對收錄 · 華語女歌手",
+          styleId: "auto",
+          styleLabel: "自動查核收錄",
+          voiceTrait: "聲線與定位：華語女歌手 · 歌手搜尋建檔",
+          desc: fullDesc,
+          whenToListen: `想探索${cleanName}的音樂作品與聲線魅力時`,
+          songs: artistTracks.length > 0
+            ? artistTracks
+            : [{ title: "代表作品待補充", note: "已建立女歌手卡片，可再以歌名搜尋補歌" }],
+          isAutoAdded: true
+        };
+
+        singers.unshift(newCard);
+        saveAllStorage();
+        updateCountBadge();
+
+        statusBox.textContent = `✅ 已為華語女歌手「${cleanName}」建立新卡片並加入圖鑑！`;
+        setTimeout(() => {
+          currentStyle = "all";
+          renderFilters();
+          renderBanner();
+          renderSingers();
+        }, 1000);
+      } catch (e) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = "⚠️ 查詢逾時，請稍後再試一次。";
+        btn.disabled = false;
+        btn.textContent = "✨ 重新核對女歌手";
+      }
+    }
+
+    async function verifyAndAddBySong() {
+      const query = songQuery.trim();
+      if (!query) return;
+
+      const btn = document.getElementById("autoVerifyBtn");
+      const statusBox = document.getElementById("verifyStatus");
+      const candidateBox = document.getElementById("candidateList");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在篩選華語女歌手候選...";
+      statusBox.className = "verify-status";
+      statusBox.style.display = "block";
+      statusBox.textContent = `正在搜尋華語曲庫中與〈${query}〉相關的演唱者...`;
+      candidateBox.style.display = "none";
+      candidateBox.innerHTML = "";
+
+      try {
+        const results = await searchItunesMultiRegion(query);
+        const mandopopPool = results.filter(isLikelyMandopopTrack);
+
+        if (mandopopPool.length === 0) {
+          statusBox.className = "verify-status error";
+          statusBox.textContent = `❌ 華語曲庫中未找到〈${query}〉紀錄；你可在下方直接指定歸屬的華語女歌手名稱。`;
+          btn.disabled = false;
+          btn.textContent = "✨ 重新查核華語女歌手候選";
+          return;
+        }
+
+        const rawCandidates = [];
+        const seenArtists = new Set();
+
+        for (const r of mandopopPool) {
+          const cleanArtist = normalizeZh(r.artistName);
+          const artistKey = cleanArtist.toLowerCase();
+          if (!cleanArtist || seenArtists.has(artistKey)) continue;
+
+          const matchedInGraph = findExistingSingerInList(r.artistName);
+          seenArtists.add(artistKey);
+          rawCandidates.push({
+            rawArtistName: r.artistName,
+            cleanArtistName: cleanArtist,
+            trackTitle: normalizeZh(r.trackName) || query,
+            albumName: r.collectionName ? normalizeZh(r.collectionName) : "單曲／未標示專輯",
+            genre: normalizeZh(r.primaryGenreName || "華語流行音樂"),
+            releaseYear: r.releaseDate ? r.releaseDate.slice(0, 4) + "s" : "",
+            existingSinger: matchedInGraph
+          });
+          if (rawCandidates.length >= 8) break;
+        }
+
+        const filteredCandidates = [];
+        for (const c of rawCandidates) {
+          if (c.existingSinger) {
+            filteredCandidates.push({ ...c, wikiInfo: null });
+            continue;
+          }
+          const wikiInfo = await checkWikiGender(c.cleanArtistName);
+          if (wikiInfo.isMaleOrBoyGroup) {
+            continue;
+          }
+          filteredCandidates.push({ ...c, wikiInfo });
+          if (filteredCandidates.length >= 5) break;
+        }
+
+        lastCandidatePool = mandopopPool;
+
+        if (filteredCandidates.length === 0) {
+          statusBox.className = "verify-status error";
+          statusBox.textContent = `⚠️ 查到的〈${query}〉演唱者多為男歌手／男子團體或非華語曲目，未列出於女歌手候選中；若為華語女歌手版本，可在下方手動指定女歌手加入。`;
+          btn.disabled = false;
+          btn.textContent = "✨ 重新查核華語女歌手候選";
+          return;
+        }
+
+        if (filteredCandidates.length === 1 && filteredCandidates[0].existingSinger) {
+          await applySongToSinger(filteredCandidates[0].existingSinger, filteredCandidates[0].trackTitle, filteredCandidates[0].albumName, statusBox);
+          btn.disabled = false;
+          btn.textContent = "✨ 重新查核華語女歌手候選";
+          return;
+        }
+
+        statusBox.textContent = `已過濾非華語曲目與男歌手，共列出 ${filteredCandidates.length} 組華語候選演唱者（請點選你想收錄的女歌手）：`;
+        candidateBox.style.display = "flex";
+        candidateBox.innerHTML = `
+          <div class="candidate-title">請選擇要收錄的華語女歌手：</div>
+          ${filteredCandidates.map((c, idx) => {
+            const genderNote = c.existingSinger
+              ? `已收錄於「${c.existingSinger.name}」`
+              : (c.wikiInfo?.isFemaleVerified ? "維基核對：女歌手" : "待確認女歌手身分");
+            return `
+              <div class="candidate-item">
+                <div class="candidate-meta">
+                  <span class="candidate-singer">${escapeHtml(c.cleanArtistName)} · 〈${escapeHtml(c.trackTitle)}〉</span>
+                  <span class="candidate-album">專輯：${escapeHtml(c.albumName)}（${genderNote}）</span>
+                </div>
+                <button type="button" class="pick-btn" onclick="selectCandidate(${idx})">
+                  ${c.existingSinger ? "收錄至此歌手" : "核對並建卡"}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        `;
+        window.__currentCandidates = filteredCandidates;
+        btn.disabled = false;
+        btn.textContent = "✨ 重新查核華語女歌手候選";
+
+      } catch (err) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = "⚠️ 查詢逾時，你仍可在下方手動指定華語女歌手名稱加入。";
+        btn.disabled = false;
+        btn.textContent = "✨ 重新查核華語女歌手候選";
+      }
+    }
+
+    async function selectCandidate(idx) {
+      const candidates = window.__currentCandidates || [];
+      const chosen = candidates[idx];
+      if (!chosen) return;
+
+      const statusBox = document.getElementById("verifyStatus");
+      statusBox.className = "verify-status";
+      statusBox.style.display = "block";
+
+      if (chosen.existingSinger) {
+        await applySongToSinger(chosen.existingSinger, chosen.trackTitle, chosen.albumName, statusBox);
+        return;
+      }
+
+      statusBox.textContent = `正在透過維基百科再次核對「${chosen.cleanArtistName}」是否為華語女歌手...`;
+      const wikiInfo = chosen.wikiInfo || await checkWikiGender(chosen.cleanArtistName);
+
+      if (wikiInfo.isMaleOrBoyGroup) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = `⚠️ 「${wikiInfo.wikiTitle}」在維基百科登錄為男歌手／男子團體，為維持華語女歌手圖鑑正確性，未自動加入。`;
+        return;
+      }
+
+      if (!wikiInfo.isFemaleVerified) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = `⚠️ 這次未能從維基百科確認「${chosen.cleanArtistName}」的女歌手身分，為避免混入非女性歌手，請先確認後再於下方手動指定女歌手加入。`;
+        return;
+      }
+
+      const extraTracks = [];
+      const seenTitles = new Set([chosen.trackTitle]);
+      for (const r of lastCandidatePool) {
+        if (!isLikelyMandopopTrack(r)) continue;
+        if (normalizeZh(r.artistName).toLowerCase() === chosen.cleanArtistName.toLowerCase()) {
+          const t = normalizeZh(r.trackName);
+          if (t && !seenTitles.has(t)) {
+            seenTitles.add(t);
+            extraTracks.push({
+              title: t,
+              note: r.collectionName ? `收錄於專輯《${normalizeZh(r.collectionName)}》` : "華語曲庫收錄曲目",
+              isExtraAdded: true
+            });
+          }
+          if (extraTracks.length >= 2) break;
+        }
+      }
+
+      const fullDesc = wikiInfo.wikiExtract
+        ? (wikiInfo.wikiExtract.length > 95 ? wikiInfo.wikiExtract.slice(0, 95) + "..." : wikiInfo.wikiExtract)
+        : `經維基百科與華語曲庫核對收錄的華語女歌手。`;
+
+      const newCard = {
+        name: chosen.cleanArtistName,
+        era: `維基百科核對收錄 · ${chosen.releaseYear ? chosen.releaseYear + " 作品活躍" : "華語女歌手"}`,
+        styleId: "auto",
+        styleLabel: "自動查核收錄",
+        voiceTrait: `曲風與定位：${chosen.genre} · 華語女歌手建檔`,
+        desc: fullDesc,
+        whenToListen: `想探索${chosen.cleanArtistName}的音樂作品與聲線魅力時`,
+        songs: [
+          {
+            title: chosen.trackTitle,
+            note: `收錄於專輯《${chosen.albumName}》`,
+            isExtraAdded: true
+          },
+          ...extraTracks
+        ],
+        isAutoAdded: true
+      };
+
+      singers.unshift(newCard);
+      saveAllStorage();
+      updateCountBadge();
+
+      statusBox.textContent = `✅ 已為華語女歌手「${chosen.cleanArtistName}」建立新卡片，並收錄〈${chosen.trackTitle}〉至部分作品！`;
+      setTimeout(() => {
+        currentStyle = "all";
+        renderFilters();
+        renderBanner();
+        renderSingers();
+      }, 1000);
+    }
+
+    async function applySongToSinger(existingSinger, trackTitle, albumName, statusBox) {
+      const existsSong = existingSinger.songs.some(s =>
+        normalizeZh(s.title).toLowerCase() === normalizeZh(trackTitle).toLowerCase()
+      );
+      if (!existsSong) {
+        existingSinger.songs.push({
+          title: trackTitle,
+          note: `收錄於專輯《${albumName}》`,
+          isExtraAdded: true
+        });
+        saveAllStorage();
+        statusBox.textContent = `✅ 已將〈${trackTitle}〉收錄進「${existingSinger.name}」的部分作品下方！`;
+      } else {
+        statusBox.textContent = `✅ 「${existingSinger.name}」的部分作品裡已經有〈${trackTitle}〉囉！`;
+      }
+
+      setTimeout(() => {
+        currentStyle = "all";
+        renderFilters();
+        renderBanner();
+        renderSingers();
+      }, 1000);
+    }
+
+    async function manualAssignSong() {
+      const targetSong = songQuery.trim();
+      const inputEl = document.getElementById("manualSingerInput");
+      const singerInput = (inputEl?.value || "").trim();
+      const statusBox = document.getElementById("verifyStatus");
+
+      statusBox.className = "verify-status";
+      statusBox.style.display = "block";
+
+      if (!targetSong || !singerInput) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = "⚠️ 請先在歌曲搜尋欄輸入歌名，並在下方填入要歸入的華語女歌手名稱。";
+        return;
+      }
+
+      const cleanSingerName = normalizeZh(singerInput);
+      const existingSinger = findExistingSingerInList(cleanSingerName);
+
+      if (existingSinger) {
+        await applySongToSinger(existingSinger, normalizeZh(targetSong), "手動指定收錄", statusBox);
+        return;
+      }
+
+      statusBox.textContent = `正在核對「${cleanSingerName}」並建立華語女歌手卡片...`;
+      const wikiInfo = await checkWikiGender(cleanSingerName);
+      if (wikiInfo.isMaleOrBoyGroup) {
+        statusBox.className = "verify-status error";
+        statusBox.textContent = `⚠️ 「${wikiInfo.wikiTitle}」在維基百科登錄為男歌手／男子團體，未加入華語女歌手圖鑑。`;
+        return;
+      }
+
+      const fullDesc = wikiInfo.wikiExtract
+        ? (wikiInfo.wikiExtract.length > 95 ? wikiInfo.wikiExtract.slice(0, 95) + "..." : wikiInfo.wikiExtract)
+        : `由使用者手動指定建檔收錄的華語女歌手。`;
+
+      const newCard = {
+        name: cleanSingerName,
+        era: wikiInfo.isFemaleVerified ? "維基百科核對收錄 · 華語女歌手" : "手動指定查核收錄 · 華語女歌手",
+        styleId: "auto",
+        styleLabel: "自動查核收錄",
+        voiceTrait: "聲線與定位：手動指定歸屬 · 華語女歌手",
+        desc: fullDesc,
+        whenToListen: `想探索${cleanSingerName}的音樂作品與聲線魅力時`,
+        songs: [
+          {
+            title: normalizeZh(targetSong),
+            note: "手動指定收錄曲目",
+            isExtraAdded: true
+          }
+        ],
+        isAutoAdded: true
+      };
+
+      singers.unshift(newCard);
+      saveAllStorage();
+      updateCountBadge();
+
+      statusBox.textContent = `✅ 已建立華語女歌手「${cleanSingerName}」卡片並收錄〈${normalizeZh(targetSong)}〉！`;
+      setTimeout(() => {
+        currentStyle = "all";
+        renderFilters();
+        renderBanner();
+        renderSingers();
+      }, 1000);
+    }
+
+    function removeAutoSinger(name) {
+      if (!confirm(`確定要從圖鑑中移除自動收錄的「${name}」嗎？`)) return;
+      singers = singers.filter(s => s.name !== name);
+      saveAllStorage();
+      updateCountBadge();
+      renderSingers();
+    }
+
+    function toggleFavorite(singerName) {
+      const idx = favorites.indexOf(singerName);
+      if (idx === -1) {
+        favorites.push(singerName);
+      } else {
+        favorites.splice(idx, 1);
+      }
+      saveFavorites();
+      renderSingers();
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      const list = document.getElementById("favList");
+      if (favorites.length === 0) {
+        list.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">尚未加入任何歌手，點選卡片下方的「加入名單」就能收藏喔！</div>`;
+        return;
+      }
+      list.innerHTML = favorites.map(name => {
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(name + " 熱門歌曲")}`;
+        return `
+          <div class="fav-item">
+            <span>♪ ${escapeHtml(name)}</span>
+            <div class="fav-item-actions">
+              <a class="mini-yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ 聽歌</a>
+              <button type="button" class="remove-fav" title="移除" onclick="toggleFavorite('${escapeHtml(name)}')">×</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
